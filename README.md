@@ -42,9 +42,37 @@ Open `http://127.0.0.1:3001`. Express serves both the built React app and `/api`
 3. Open `.env` privately and set `GEMINI_API_KEY` to your key.
 4. Restart `npm start`; **Settings** reports whether the backend detects a configured key. A configured key does not guarantee a successful upstream API response.
 
-No cloud credentials are required for the local database and login. Firebase is not connected; cloud deployment would require a separate configured cloud project and HTTPS-ready auth/session configuration. The local server binds loopback intentionally—do not expose it publicly as-is.
+No cloud credentials are required for the local database and login. Local mode binds to `127.0.0.1` by default, uses non-HTTPS cookies for localhost, and stores SQLite data in `.data/tradetwin.sqlite`.
 
-### 3. Development Mode (Hot Reload)
+### 3. Production Deployment on Render (Single Node Web Service)
+
+This repository includes a declarative [render.yaml](render.yaml) blueprint for deploying the React build and Express API as one Node web service.
+
+**Required Render Settings:**
+- **Build Command:** `npm ci && npm run build`
+- **Start Command:** `npm start`
+- **Health Check Path:** `/api/health`
+- **Node Version:** `>= 20.0.0` (declared in `package.json` `engines`)
+- **Environment Variables:**
+  - `NODE_ENV=production` (enables `0.0.0.0` binding, `TRUST_PROXY=1`, HTTPS redirect/HSTS, `Secure` cookies, and production origin allowlist)
+  - `HOST=0.0.0.0`
+  - `TRUST_PROXY=1` (trusts Render's single reverse proxy hop for accurate `req.secure` and rate-limit client IPs)
+  - `COOKIE_SECURE=true`
+  - `ENFORCE_HTTPS=true`
+  - `GEMINI_API_KEY=<set privately in Render dashboard — never commit>`
+  - `GEMINI_MODEL=gemini-3.5-flash-lite`
+  - `TRADETWIN_DB_PATH=/var/data/tradetwin.sqlite` (or `DATA_DIR=/var/data`)
+  - Optional: `ALLOWED_ORIGINS=https://your-custom-domain.example` (comma-separated, no wildcards)
+- **Persistent Storage:** Attach a Render Persistent Disk mounted at `/var/data` (1 GB minimum) so SQLite accounts, sessions, and practice history survive redeploys and restarts.
+
+**Production Limitations to Review:**
+- **Single-instance SQLite:** SQLite supports one web service instance cleanly (do not horizontally autoscale to multiple instances sharing a disk).
+- **Render free tier ephemeral disk:** Without a mounted persistent disk (which requires a paid Render plan), SQLite data resets on every redeploy/restart.
+- **In-memory rate limiting:** Express rate limits reset on restart and are per-instance.
+- **Auth scope:** Local email/password auth uses salted `scrypt` hashes and hashed opaque cookies (`HttpOnly`, `SameSite=Strict`, `Secure` in production), but does not include email verification, password reset flows, or MFA yet.
+- **External fonts:** `index.html` loads `Inter` and `JetBrains Mono` from Google Fonts (allowed by CSP).
+
+### 4. Development Mode (Hot Reload)
 
 Run in two terminals:
 
@@ -58,10 +86,10 @@ npm run dev
 
 Open `http://127.0.0.1:5173`.
 
-### 4. Tests & Verification
+### 5. Tests & Verification
 
 ```bash
-npm test      # Deterministic math, validation, redaction, and SQLite API tests
+npm test      # Deterministic math, validation, redaction, SQLite API, and production security tests
 npm run lint  # TypeScript check
 npm run build # Production type-check + Vite build
 ```
