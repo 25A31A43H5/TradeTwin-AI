@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --surface-950: 244 247 246;
+    --surface-900: 248 250 249;
+    --surface-850: 255 255 255;
+    --surface-800: 232 239 237;
+    --surface-750: 225 235 232;
+    --surface-700: 212 223 220;
+    --surface-600: 185 201 197;
+    --ink-primary: 25 44 48;
+    --ink-secondary: 62 84 88;
+    --ink-muted: 93 110 113;
+    --accent-text: 17 112 99;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    background: #f4f7f6;
+    color: #192c30;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  /* Custom subtle dark scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f0f4f2;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #bfd0ca;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #9cb5ac;
+  }
+}
+
+@layer utilities {
+  .tabular-nums-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .grid-backdrop {
+    background-size: 32px 32px;
+    background-image:
+      linear-gradient(to right, rgba(32, 53, 89, 0.16) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(32, 53, 89, 0.16) 1px, transparent 1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.trade-sidebar {
+  color-scheme: dark;
+  --surface-950: 15 39 43;
+  --surface-900: 23 51 54;
+  --surface-850: 28 61 62;
+  --surface-800: 36 70 71;
+  --surface-750: 42 78 78;
+  --surface-700: 49 79 79;
+  --surface-600: 69 100 98;
+  --ink-primary: 236 246 242;
+  --ink-secondary: 198 221 215;
+  --ink-muted: 153 182 176;
+  --accent-text: 140 220 198;
+}
+.dashboard-hero,.login-panel { background: #1e594f; color:#f6fbf8; }
+.login-input { display:block; width:100%; margin-top:.5rem; border:1px solid rgb(var(--surface-600)); background:rgb(var(--surface-900)); border-radius:.5rem; padding:.65rem .8rem; color:rgb(var(--ink-primary)); }
+.login-input:focus { outline:2px solid #369789; outline-offset:1px; }
