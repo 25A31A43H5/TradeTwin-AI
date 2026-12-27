@@ -1,0 +1,19 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+
+# Environment variables (NEVER commit real API keys)
+.env
+.env.*
+!.env.example
+
+# Logs & temp files
+logs/
+*.log
+npm-debug.log*
+.DS_Store
+*.local
+
+# Test temp bundles
+/tmp/
