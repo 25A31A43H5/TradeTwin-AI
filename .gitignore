@@ -21,3 +21,4 @@ npm-debug.log*
 # Local SQLite database and development backups
 .data/
 .tradetwin-backup-pre-completion/
+node_modules
